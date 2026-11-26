@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="theme-color" content="#ffb3d1">
+  <title>El Camino al Tesoro de Ana</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#fff0f6}#app{min-height:100vh}.boot{display:grid;place-items:center;min-height:100vh;font-size:3rem}</style>
+</head>
+<body>
+  <div id="app"><div class="boot">💖</div></div>
+  <div id="fx"></div>
+
+  <script type="module">
+    // Bootstrap: lee version.json SIN caché y carga css/js con ?v=<version>.
+    // Para publicar una versión nueva solo hay que cambiar version.json.
+    let version = 'dev';
+    try {
+      const r = await fetch('version.json?_=' + Date.now(), { cache: 'no-store' });
+      version = (await r.json()).version;
+    } catch (e) { version = 'dev-' + Date.now(); }
+    window.__APP_VERSION__ = version;
+    const v = encodeURIComponent(version);
+    await Promise.all(['base', 'map', 'games'].map(f => new Promise(res => {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = `css/${f}.css?v=${v}`;
+      l.onload = l.onerror = res;
+      document.head.appendChild(l);
+    })));
+    await import(`./js/main.js?v=${v}`);
+  </script>
+  <noscript>Necesitas JavaScript para jugar 💖</noscript>
+</body>
+</html>
