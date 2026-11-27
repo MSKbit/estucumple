@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8"><title>Vigenère bonus</title>
+<body style="font-family:sans-serif;padding:20px;max-width:640px">
+<h3>Cifrar mensaje bonus (pegar en js/config.js)</h3>
+<p>Abrir con un servidor local (tools/serve.py), no con doble clic: usa módulos ES.</p>
+<textarea id="t" rows="5" style="width:100%;padding:8px" placeholder="Mensaje en claro"></textarea>
+<input id="k" placeholder="llave" value="ANA2912" style="padding:8px">
+<button onclick="go()" style="padding:8px">Cifrar</button>
+<pre id="o" style="white-space:pre-wrap;word-break:break-all"></pre>
+<script type="module">
+import { vigenere, normalizeKey } from '../js/cipher.js';
+import { sha256 } from '../js/auth.js';
+window.go = async () => {
+  const key = normalizeKey(document.getElementById('k').value);
+  const c = vigenere(document.getElementById('t').value, key, 1);
+  document.getElementById('o').textContent =
+    `cipherText: ${JSON.stringify(c)},\nkeyHash: '${await sha256(key)}',`;
+};
+</script>

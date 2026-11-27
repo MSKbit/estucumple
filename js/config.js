@@ -19,7 +19,10 @@ export const BONUS_LEVEL = {
   enabled: true,
   unlockAt: '2026-12-31T08:30:00-06:00', // TODO: poner fecha/hora real de nacimiento
   title: '¡Feliz cumpleaños, Ana! 🎉',
-  message: 'A esta misma hora, hace unos años, el mundo se hizo más bonito porque llegaste tú. Te quiero muchísimo. Tu sorpresa te espera... 💖',
+  // Mensaje cifrado con Vigenère (alfabeto A-Z + 0-9). Llave: ANA2912 (no está en el código, solo su hash).
+  // Para cambiar texto/llave usa tools/vigenere.html y pega aquí cipherText y keyHash.
+  cipherText: 'FRLAY 3MM2L69ẼGS, NN2. FI2CVAK OFJ LYEF9I EI 8I59 46 RVS2R, 32NPIGM5K Y PAJHẼG. H1Y Q R96M2R6, S5 IUVEJN DMCUÍKHDG. 💖',
+  keyHash: 'd0a124b2792af5e5e424aad5136232916758dd0520603f48faa6551de68f75fe',
   image: null, // ej. 'assets/img/sorpresa.jpg'
 };
 
@@ -43,7 +46,9 @@ export const MEMORY_CARDS = [
 ];
 
 // Nivel 3: puzzle
-export const PUZZLE = { image: 'assets/img/puzzle.svg', size: 6, shuffleMoves: 250 };
+export const PUZZLE = { image: 'assets/img/puzzle2.jpeg', size: 5, shuffleMoves: 250 };
+// export const PUZZLE = { image: 'assets/img/puzzle.svg', size: 5, shuffleMoves: 250 };
+
 
 // Nivel 4: trivia Friends (dificultad creciente). correct = índice en options
 export const TRIVIA = [
@@ -68,10 +73,12 @@ export const TETRIS = {
 
 // Nodos del mapa
 export const LEVELS = [
-  { id: 1, title: 'Tu primer regalo',  icon: '🎁' },
-  { id: 2, title: 'Memoria',           icon: '🧠' },
-  { id: 3, title: 'Puzzle',            icon: '🧩' },
-  { id: 4, title: 'Trivia Friends',    icon: '☕' },
-  { id: 5, title: 'Tetris',            icon: '🎮' },
+// keyPart = fragmento de la llave del bonus que se muestra al completar el nivel
+// (los dos primeros caracteres, "AN", se entregan por otro medio).
+  { id: 1, title: 'Tu primer regalo',  icon: '🎁', keyPart: 'A' },
+  { id: 2, title: 'Memoria',           icon: '🧠', keyPart: '2' },
+  { id: 3, title: 'Puzzle',            icon: '🧩', keyPart: '9' },
+  { id: 4, title: 'Trivia Friends',    icon: '☕', keyPart: '1' },
+  { id: 5, title: 'Tetris',            icon: '🎮', keyPart: '2' },
 ];
 export const BONUS_ID = 6;

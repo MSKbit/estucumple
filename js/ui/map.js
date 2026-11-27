@@ -29,6 +29,9 @@ export function renderMap(app, { progress, onOpen, onLogout, onAdminReset }) {
     </button>`;
   }).join('');
 
+  const parts = LEVELS.filter(l => l.keyPart && progress.isCompleted(l.id)).map(l => l.keyPart);
+  const keysHtml = parts.length ? `<p class="key-strip">🔑 Fragmentos: <b>${parts.join(' · ')}</b></p>` : '';
+
   app.innerHTML = `
     <main class="screen map-screen">
       <header class="map-head">
@@ -38,6 +41,7 @@ export function renderMap(app, { progress, onOpen, onLogout, onAdminReset }) {
         </div>
         <button class="btn btn-small btn-secondary" id="logout">Salir</button>
       </header>
+      ${keysHtml}
       ${progress.isAdmin ? adminPanel() : ''}
       <div class="map" style="--n:${nodes.length}">
         <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

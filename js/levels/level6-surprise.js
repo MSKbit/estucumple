@@ -1,7 +1,9 @@
 import { BONUS_LEVEL } from '../config.js';
 import { confetti } from '../ui/confetti.js';
+import { sha256 } from '../auth.js';
+import { vigenere, normalizeKey } from '../cipher.js';
 
-let tick;
+let tick, typer;
 
 export default {
   id: 6,
@@ -11,11 +13,45 @@ export default {
     function surprise() {
       el.innerHTML = `
         <div class="surprise">
+          <div class="big">🔐</div>
+          <h2 class="title">${BONUS_LEVEL.title}</h2>
+          <p class="hint">Tu mensaje está cifrado. Escribe la llave completa para leerlo.</p>
+          <pre class="cipher-box"></pre>
+          <form class="key-form" autocomplete="off">
+            <input name="k" placeholder="Llave" autocapitalize="characters" autocorrect="off" spellcheck="false" required>
+            <button class="btn" type="submit">Descifrar 🔓</button>
+          </form>
+          <p class="error" id="kerr" hidden>Clave incorrecta 🥺</p>
+        </div>`;
+      el.querySelector('.cipher-box').textContent = BONUS_LEVEL.cipherText;
+      const form = el.querySelector('.key-form');
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const key = normalizeKey(form.k.value);
+        const err = el.querySelector('#kerr');
+        if (!key || (await sha256(key)) !== BONUS_LEVEL.keyHash) {
+          err.hidden = false;
+          form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+          return;
+        }
+        reveal(vigenere(BONUS_LEVEL.cipherText, key, -1));
+      };
+    }
+    function reveal(plain) {
+      el.innerHTML = `
+        <div class="surprise">
           <div class="big">🎉💖🎂</div>
           <h2 class="title">${BONUS_LEVEL.title}</h2>
           ${BONUS_LEVEL.image ? `<img class="surprise-img" src="${BONUS_LEVEL.image}" alt="Sorpresa">` : ''}
-          <p class="surprise-msg">${BONUS_LEVEL.message}</p>
+          <p class="surprise-msg plain-msg"></p>
         </div>`;
+      const out = el.querySelector('.plain-msg');
+      const chars = [...plain];
+      let i = 0;
+      typer = setInterval(() => {
+        out.textContent += chars[i++];
+        if (i >= chars.length) clearInterval(typer);
+      }, 35);
       confetti(5000);
     }
     function countdown() {
@@ -36,5 +72,5 @@ export default {
     countdown();
     tick = setInterval(countdown, 1000);
   },
-  unmount() { clearInterval(tick); },
+  unmount() { clearInterval(tick); clearInterval(typer); },
 };

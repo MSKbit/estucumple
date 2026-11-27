@@ -121,9 +121,11 @@ async function openLevel(id) {
       const nextId = id + 1;
       // tras el último nivel principal solo se ofrece volver al mapa (ahí aparece la sorpresa)
       const hasNext = LEVELS.some(l => l.id === nextId);
+      const keyPart = LEVELS.find(l => l.id === id)?.keyPart;
+      const keyHtml = keyPart ? `<p class="key-part">🔑 Fragmento de la llave: <b>${keyPart}</b></p>` : '';
       showModal({
         title: id === BONUS_ID ? '💖' : '¡Nivel completado! 🎉',
-        html: id === BONUS_ID ? '' : (hasNext && first ? 'Se desbloqueó el siguiente nivel ✨' : (!hasNext ? '¡Completaste todos los niveles! Regresa al mapa 💖' : '¡Lo lograste!')),
+        html: id === BONUS_ID ? '' : keyHtml + (hasNext && first ? 'Se desbloqueó el siguiente nivel ✨' : (!hasNext ? '¡Completaste todos los niveles! Regresa al mapa 💖' : '¡Lo lograste!')),
         buttons: [
           ...(hasNext && id !== BONUS_ID ? [{ label: 'Siguiente nivel →', onClick: () => go('#/level/' + nextId) }] : []),
           { label: 'Volver al mapa', secondary: hasNext && id !== BONUS_ID, onClick: () => go('#/map') },

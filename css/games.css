@@ -69,5 +69,15 @@
 .cd b { font-size: 1.8rem; color: #d9468a; } .cd small { color: var(--ink-soft); }
 .surprise-img { max-width: 100%; border-radius: 18px; box-shadow: var(--shadow); }
 .surprise-msg { font-size: 1.15rem; max-width: 460px; }
+.plain-msg { min-height: 6em; white-space: pre-wrap; }
+.cipher-box { background: #fff; border-radius: 14px; padding: 14px; max-width: 460px; width: 100%; box-sizing: border-box; margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; text-align: left; box-shadow: var(--shadow); }
+.key-form { display: grid; gap: 10px; width: 100%; max-width: 320px; }
+.key-form input { font-size: 16px; padding: 10px 14px; border-radius: 14px; border: 2px solid #f3c3d9; text-align: center; letter-spacing: 3px; text-transform: uppercase; font-family: inherit; }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.key-part { font-size: 1.2rem; margin: 0 0 10px; }
+.key-part b { font-size: 1.8rem; color: #d9468a; }
+.key-strip { text-align: center; margin: 4px 0; font-size: .95rem; }
+.key-strip b { color: #d9468a; letter-spacing: 2px; }
 
 @media (max-height: 640px) { .puzzle { width: min(92vw, 380px); } }
