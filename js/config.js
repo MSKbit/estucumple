@@ -67,7 +67,7 @@ export const TETRIS = {
   stages: [
     { label: 'Fácil',   lines: 5,  speed: 800, garbage: 0 },
     { label: 'Medio',   lines: 8,  speed: 500, garbage: 4 },
-    { label: 'Difícil', lines: 10, speed: 250, garbage: 7 },
+    { label: 'Difícil', lines: 10, speed: 350, garbage: 7 },
   ],
 };
 

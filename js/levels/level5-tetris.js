@@ -28,10 +28,9 @@ export default {
         <ul class="controls-list">
           <li><span>◀ ▶</span> Mover</li>
           <li><span>⟳</span> Girar</li>
-          <li><span>▼</span> Bajar rápido</li>
-          <li><span>⤓</span> Caer de golpe</li>
+          <li class="wide"><span>⤓</span> Caer de golpe</li>
         </ul>
-        <p class="hint">En computadora: flechas ← → ↑ ↓ y barra espaciadora.</p>
+        <p class="hint">En computadora: flechas ← → ↑ y barra espaciadora.</p>
         <button class="btn" id="play">¡A jugar! 🎮</button>
       </div>
       <div class="tetris" id="game" hidden>
@@ -39,10 +38,11 @@ export default {
         <canvas id="cv"></canvas>
         <div class="tetris-pad">
           <button data-a="left">◀</button><button data-a="rotate">⟳</button><button data-a="right">▶</button>
-          <button data-a="down">▼</button><button data-a="drop">⤓</button>
+          <button data-a="drop">⤓</button>
         </div>
         <div class="stage-toast" id="toast" hidden></div>
         <div class="tetris-over" id="over" hidden><p id="over-msg"></p><button class="btn" id="retry">Reintentar</button></div>
+        <div class="tetris-over" id="next" hidden><p id="next-msg"></p><button class="btn" id="next-btn">Iniciar</button></div>
         <div class="tetris-over" id="pause" hidden><p>⏸ Pausa</p><button class="btn" id="resume">Continuar</button><button class="btn btn-secondary" id="restart">Reiniciar nivel</button></div>
       </div>`;
     const sel = el.querySelector('#sel'), game = el.querySelector('#game'), cv = el.querySelector('#cv');
@@ -91,14 +91,15 @@ export default {
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => (t.hidden = true), ms);
     }
-    // termina la etapa: pausa breve y empieza un juego NUEVO en la siguiente
+    // termina la etapa: espera a que el jugador pulse el botón para iniciar la siguiente
     function finishStage() {
       stop();
       draw();
       if (stageIdx >= STAGES.length - 1) return end(true);
       const next = stageIdx + 1;
-      toast(`¡Nivel completado! Ahora: ${STAGES[next].label} 🔥`, 1800);
-      stageTimer = setTimeout(() => startStage(next), 1900);
+      el.querySelector('#next-msg').textContent = `¡Nivel completado! 🎉 Siguiente: ${STAGES[next].label} 🔥`;
+      el.querySelector('#next-btn').onclick = () => startStage(next);
+      el.querySelector('#next').hidden = false;
     }
     // filas ya insertadas (con huecos al azar, nunca completas)
     function fillGarbage(n) {
@@ -138,7 +139,7 @@ export default {
       lines = 0; acc = 0; last = performance.now(); running = true; paused = false;
       cur = newPiece();
       sel.hidden = true; game.hidden = false;
-      el.querySelector('#over').hidden = true; el.querySelector('#pause').hidden = true;
+      el.querySelector('#over').hidden = true; el.querySelector('#pause').hidden = true; el.querySelector('#next').hidden = true;
       hud(); size();
       raf = requestAnimationFrame(loop);
     }
