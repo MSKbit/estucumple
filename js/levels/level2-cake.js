@@ -16,7 +16,7 @@ export default {
           <div class="dog-say" id="k-bubble">${CAKE.intro}</div>
           <div class="dog" id="dog1">🐕<small>Loki</small></div>
         </div>
-        <div class="plate" id="k-plate"><div class="cake" id="k-cake"></div><div class="plate-base"></div></div>
+        <div class="plate" id="k-plate"><div class="cake" id="k-cake"><div class="toppers" id="k-top"></div><div class="layers" id="k-layers"></div></div><div class="plate-base"></div></div>
         <div class="tray" id="k-tray"></div>
         <button class="btn" id="k-blow" hidden>Soplar la vela 🎂</button>
       </div>`;
@@ -37,8 +37,8 @@ export default {
     }
 
     function addLayer(o) {
-      if (o.topper) cake.insertAdjacentHTML('beforeend', `<span class="topper">${o.emoji}</span>`);
-      else cake.insertAdjacentHTML('beforeend', `<span class="layer" style="background:${o.color};width:${100 - step * 8}%">${o.emoji}</span>`);
+      if (o.topper) $('#k-top').insertAdjacentHTML('beforeend', `<span class="topper">${o.emoji}</span>`);
+      else $('#k-layers').insertAdjacentHTML('beforeend', `<span class="layer" style="background:${o.color};width:${100 - step * 8}%">${o.emoji}</span>`);
     }
 
     function drop(btn) {
