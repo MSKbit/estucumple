@@ -10,13 +10,13 @@
 .gift-msg { font-size: 1.1rem; display: grid; gap: 14px; justify-items: center; animation: pop .4s; }
 
 /* nivel 2 */
-.kitchen { max-width: 460px; margin: 0 auto; display: grid; gap: 10px; justify-items: center; }
-.dogs { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; width: 100%; }
+.kitchen { width: 100%; max-width: 460px; margin: 0 auto; box-sizing: border-box; display: grid; gap: 10px; justify-items: center; }
+.dogs { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; align-items: center; width: 100%; }
 .dog { font-size: clamp(2.4rem, 12vw, 3.4rem); text-align: center; line-height: 1; display: grid; }
 .dog small { font-size: .7rem; font-weight: 700; color: var(--ink-soft); }
 .dog.happy { animation: pop .5s; }
 .dog.no { animation: shake .35s; }
-.bubble { background: #fff; border-radius: 16px; padding: 10px 12px; font-weight: 700; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.08); min-height: 3.2em; display: grid; align-items: center; font-size: clamp(.8rem, 3.4vw, 1rem); }
+.bubble { background: #fff; border-radius: 16px; padding: 10px 12px; font-weight: 700; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.08); min-height: 4.2em; display: grid; align-items: center; word-break: normal; overflow-wrap: anywhere; font-size: clamp(.8rem, 3.4vw, 1rem); }
 .plate { width: 100%; max-width: 280px; min-height: 170px; display: grid; align-content: end; justify-items: center; border: 3px dashed transparent; border-radius: 18px; padding: 6px; box-sizing: border-box; }
 .plate.hot { border-color: #d9468a; background: rgba(255,214,232,.5); }
 .cake { display: flex; flex-direction: column-reverse; align-items: center; width: 100%; min-height: 20px; }
