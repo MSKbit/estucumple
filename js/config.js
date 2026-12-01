@@ -33,32 +33,37 @@ export const LEVEL_1 = {
   message: 'Ana, este es el comienzo de tu camino al tesoro. Cada nivel esconde un pedacito de cariño. ¿Lista para jugar? 💖',
 };
 
-// Nivel 2: pastel de cumpleaños con Punki y Loki. Arrastra (o toca) el ingrediente correcto de cada paso.
+// Nivel 2: pastel de helado Cookies & Cream con Punki y Loki. Arrastra (o toca) el ingrediente correcto de cada paso.
 // ok:true = el bueno; reply = lo que dicen los perritos. color = color de la capa; topper:true = va encima.
+// Los incorrectos son opciones realistas (suenan bien pero no van en esta receta).
 export const CAKE = {
-  intro: '¡Guau! Ayúdanos a hornear el pastel de Ana 🎂',
+  intro: '¡Guau! Ayúdanos a armar el pastel de helado Cookies & Cream de Ana 🍦🍪',
   finale: '¡Feliz cumpleaños, Ana! 🎶 ¡Sopla la vela!',
   steps: [
     { prompt: '1. Elige la base', options: [
-      { emoji: '🍰', label: 'Bizcocho', ok: true, color: '#f6d9a8', reply: '¡Guau! Esa es una buena base 😍' },
-      { emoji: '🧅', label: 'Cebolla', reply: '¡Puaj! Eso no es pastel 🤢' },
-      { emoji: '🥔', label: 'Papa', reply: 'Mmm… Ana quiere algo más dulce 🤨' } ] },
-    { prompt: '2. Ponle relleno', options: [
-      { emoji: '🍓', label: 'Fresas', ok: true, color: '#ffb3c6', reply: '¡Fresas! Loki ya babea 🤤' },
-      { emoji: '🌶️', label: 'Chile', reply: '¡Pica, pica! 🥵' },
-      { emoji: '🧂', label: 'Sal', reply: 'Eso saldría feo… 😖' } ] },
-    { prompt: '3. Cúbrelo con betún', options: [
-      { emoji: '🍦', label: 'Betún rosa', ok: true, color: '#ff9ec7', reply: '¡Rosita, como a Ana le gusta! 💗' },
-      { emoji: '🥫', label: 'Atún', reply: 'Olor sospechoso… 🙀' },
-      { emoji: '🧴', label: 'Crema facial', reply: 'Es skincare, no se come 😅' } ] },
-    { prompt: '4. Decóralo', options: [
-      { emoji: '🍒', label: 'Cerezas', ok: true, topper: true, reply: '¡Qué bonito se ve! ✨' },
-      { emoji: '🧦', label: 'Calcetín', reply: '¡Ese calcetín es mío! 🧦' },
-      { emoji: '🪥', label: 'Cepillo', reply: 'Eso va en el baño 🛁' } ] },
-    { prompt: '5. ¡Falta la vela!', options: [
-      { emoji: '🕯️', label: 'Vela', ok: true, topper: true, reply: '¡Perfecto! Ya casi 🥳' },
-      { emoji: '🧨', label: 'Petardo', reply: '¡Ay no, que nos asustamos! 🙈' },
-      { emoji: '🔦', label: 'Linterna', reply: 'No es lo mismo… 🤔' } ] },
+      { emoji: '🍪', label: 'Galleta Oreo con mantequilla', ok: true, color: '#5a4540', reply: '¡Base crujiente de galleta! Así va 😍' },
+      { emoji: '🥕', label: 'Bizcocho de zanahoria', reply: 'Es rico, pero con helado se empapa y no combina 🤨' },
+      { emoji: '🥧', label: 'Masa de tarta sin azúcar', reply: 'Esa masa es para tartas saladas 😅' } ] },
+    { prompt: '2. El helado', options: [
+      { emoji: '🍨', label: 'Vainilla con trozos de galleta', ok: true, color: '#f7f1e3', reply: '¡Cookies & cream de verdad! 🤤' },
+      { emoji: '🍦', label: 'Vainilla sola', reply: 'Le faltan las galletas, es muy simple 🤔' },
+      { emoji: '🍃', label: 'Menta con chocolate', reply: 'Esa es otra receta; a Ana le gusta distinto 😬' } ] },
+    { prompt: '3. Una capa crujiente', options: [
+      { emoji: '🍪', label: 'Galletas trituradas', ok: true, color: '#8a7068', reply: '¡Crunch crunch! Perfecto 🐾' },
+      { emoji: '🍮', label: 'Dulce de leche', reply: 'Rico, pero no es de cookies & cream 😋' },
+      { emoji: '🌰', label: 'Nueces picadas', reply: 'Ana no pidió nueces; además las galletas faltan 🙅' } ] },
+    { prompt: '4. La cobertura', options: [
+      { emoji: '☁️', label: 'Crema batida', ok: true, color: '#fffdf7', reply: '¡Suave y fría, como debe ser! ☁️' },
+      { emoji: '🍫', label: 'Ganache caliente', reply: '¡Se derretiría el helado! 🫠' },
+      { emoji: '🧈', label: 'Betún de mantequilla', reply: 'Es muy pesado para un pastel helado 😖' } ] },
+    { prompt: '5. La decoración', options: [
+      { emoji: '🍪', label: 'Galleta Oreo entera', ok: true, topper: true, reply: '¡Queda perfecto! ✨' },
+      { emoji: '🍓', label: 'Fresas', reply: 'Se ven lindas, pero ese no es el sabor 🍓' },
+      { emoji: '🥥', label: 'Coco rallado', reply: 'No combina con cookies & cream 🤷' } ] },
+    { prompt: '6. ¡Falta la vela!', options: [
+      { emoji: '🕯️', label: 'Vela de cumpleaños', ok: true, topper: true, reply: '¡Ya casi! 🥳' },
+      { emoji: '🪔', label: 'Vela aromática', reply: 'Huele a lavanda, no a pastel 🌸' },
+      { emoji: '🎇', label: 'Bengala', reply: '¡Demasiado fuego para un helado! 🔥' } ] },
   ],
 };
 
