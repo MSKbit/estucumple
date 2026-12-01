@@ -13,7 +13,7 @@ export default {
         <p class="question" id="k-prompt"></p>
         <div class="dogs">
           <div class="dog" id="dog0">🐶<small>Punki</small></div>
-          <div class="bubble" id="k-bubble">${CAKE.intro}</div>
+          <div class="dog-say" id="k-bubble">${CAKE.intro}</div>
           <div class="dog" id="dog1">🐕<small>Loki</small></div>
         </div>
         <div class="plate" id="k-plate"><div class="cake" id="k-cake"></div><div class="plate-base"></div></div>

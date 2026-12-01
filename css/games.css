@@ -16,7 +16,7 @@
 .dog small { font-size: .7rem; font-weight: 700; color: var(--ink-soft); }
 .dog.happy { animation: pop .5s; }
 .dog.no { animation: shake .35s; }
-.bubble { background: #fff; border-radius: 16px; padding: 10px 12px; font-weight: 700; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.08); min-height: 4.2em; display: grid; align-items: center; word-break: normal; overflow-wrap: anywhere; font-size: clamp(.8rem, 3.4vw, 1rem); }
+.dog-say { background: #fff; border-radius: 16px; padding: 10px 12px; font-weight: 700; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,.08); min-height: 4.2em; display: grid; align-items: center; word-break: normal; overflow-wrap: anywhere; font-size: clamp(.8rem, 3.4vw, 1rem); }
 .plate { width: 100%; max-width: 280px; min-height: 170px; display: grid; align-content: end; justify-items: center; border: 3px dashed transparent; border-radius: 18px; padding: 6px; box-sizing: border-box; }
 .plate.hot { border-color: #d9468a; background: rgba(255,214,232,.5); }
 .cake { display: flex; flex-direction: column-reverse; align-items: center; width: 100%; min-height: 20px; }
