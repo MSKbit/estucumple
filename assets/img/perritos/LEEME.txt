@@ -1,0 +1,2 @@
+Pon aqui las fotos de los perritos: punki.jpg y loki.jpg (cuadradas, ~300px).
+Si falta una, el nivel del pastel muestra su emoji. Rutas en js/config.js (CAKE.dogs).

@@ -37,6 +37,11 @@ export const LEVEL_1 = {
 // ok:true = el bueno; reply = lo que dicen los perritos. color = color de la capa; topper:true = va encima.
 // Los incorrectos son opciones realistas (suenan bien pero no van en esta receta).
 export const CAKE = {
+  // Fotos de los perritos (cuadradas, ~300px). Si falta una foto se muestra el emoji.
+  dogs: [
+    { name: 'Punki', emoji: '🐶', img: 'assets/img/perritos/punki.jpg' },
+    { name: 'Loki',  emoji: '🐕', img: 'assets/img/perritos/loki.jpg' },
+  ],
   intro: '¡Guau! Ayúdanos a armar el pastel de helado Cookies & Cream de Ana 🍦🍪',
   finale: '¡Feliz cumpleaños, Ana! 🎶 ¡Sopla la vela!',
   steps: [

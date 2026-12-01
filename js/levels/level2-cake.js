@@ -2,6 +2,11 @@ import { CAKE } from '../config.js';
 
 const shuffle = (a) => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 
+const dogHtml = (i) => {
+  const d = CAKE.dogs[i];
+  return `<div class="dog" id="dog${i}"><span class="dog-pic">${d.img ? `<img src="${d.img}" alt="${d.name}">` : ''}<span class="emo"${d.img ? ' hidden' : ''}>${d.emoji}</span></span><small>${d.name}</small></div>`;
+};
+
 export default {
   id: 2,
   mount(el, { onComplete }) {
@@ -12,15 +17,17 @@ export default {
         <div class="progress-dots" id="k-dots"></div>
         <p class="question" id="k-prompt"></p>
         <div class="dogs">
-          <div class="dog" id="dog0">🐶<small>Punki</small></div>
+          ${dogHtml(0)}
           <div class="dog-say" id="k-bubble">${CAKE.intro}</div>
-          <div class="dog" id="dog1">🐕<small>Loki</small></div>
+          ${dogHtml(1)}
         </div>
         <div class="plate" id="k-plate"><div class="cake" id="k-cake"><div class="toppers" id="k-top"></div><div class="layers" id="k-layers"></div></div><div class="plate-base"></div></div>
         <div class="tray" id="k-tray"></div>
         <button class="btn" id="k-blow" hidden>Soplar la vela 🎂</button>
       </div>`;
     const $ = (s) => el.querySelector(s);
+    // si una foto no carga, se muestra el emoji
+    el.querySelectorAll('.dog-pic img').forEach(img => img.addEventListener('error', () => { img.hidden = true; img.nextElementSibling.hidden = false; }));
     const plate = $('#k-plate'), cake = $('#k-cake'), tray = $('#k-tray'), bubble = $('#k-bubble');
 
     const say = (text, mood) => {
