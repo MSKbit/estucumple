@@ -15,7 +15,7 @@ Regalo de cumpleaños web para Ana. Mapa del tesoro con niveles que se desbloque
 | # | Nivel | Descripción |
 |---|-------|-------------|
 | 1 | Regalo | "Gratis": un clic abre el regalo y completa el nivel. |
-| 2 | Memoria | 16 cartas (8 pares): Punki, Loki, Strokes, Coldplay, Zoé, skincare, Friends, B99. |
+| 2 | Pastel de Ana | Cocina con Punki y Loki: 5 pasos (base, relleno, betún, decoración, vela). En cada uno se arrastra (o toca) el ingrediente correcto al plato; los incorrectos hacen que los perritos reaccionen y vuelven a la bandeja. Al final se sopla la vela. Todo en `CAKE` de `config.js`. |
 | 3 | Puzzle deslizante 5x5 | 24 fichas + hueco, con imagen (`assets/img/puzzle2.jpeg`). Tamaño en `PUZZLE.size`. Tap o flechas. Siempre resoluble. Opciones: ver números y ver imagen guía. |
 | 4 | Trivia Friends | 5 preguntas de dificultad creciente. Si fallas, reintentas la pregunta. |
 | 5 | Tetris progresivo | Sin selector de dificultad. Pantalla de explicación sencilla (objetivo y controles) → 3 niveles seguidos: Fácil (5 líneas) → Medio (8, 4 filas ya insertadas) → Difícil (10, 7 filas ya insertadas). Cada nivel es un juego NUEVO (tablero limpio + filas insertadas, más velocidad). Game over → "Reintentar" repite el mismo nivel. Botón ⏸ de pausa (o tecla P/Esc; se pausa solo al salir de la pestaña) con "Continuar" y "Reiniciar nivel". Teclado + botones táctiles. |
@@ -87,7 +87,7 @@ README.md                Resumen rápido
 - `BONUS_LEVEL`: `enabled` (activar nivel extra), `unlockAt` (ISO 8601 con zona, ej. `2026-12-31T08:30:00-06:00`), `title`, `image`, `cipherText` (mensaje cifrado) y `keyHash` (SHA-256 de la llave). Ya no existe `message`.
 - `LEVELS[i].keyPart`: fragmento de la llave que muestra cada nivel 1–5 al completarse.
 - `STORAGE`: `driver` (`'local'` hoy; `'api'` en el futuro) y `apiUrl`.
-- `LEVEL_1.message`, `MEMORY_CARDS` (con `img` opcional), `PUZZLE` (`image`, `size`, `shuffleMoves`), `TRIVIA` (preguntas/opciones/`correct`), `TETRIS.stages` (etapas `{label, lines, speed, garbage}`: líneas a limpiar, ms por caída y filas ya insertadas al empezar; se gana al terminar la última), `LEVELS` (nodos del mapa).
+- `LEVEL_1.message`, `CAKE` (pasos, ingredientes y respuestas de los perritos), `PUZZLE` (`image`, `size`, `shuffleMoves`), `TRIVIA` (preguntas/opciones/`correct`), `TETRIS.stages` (etapas `{label, lines, speed, garbage}`: líneas a limpiar, ms por caída y filas ya insertadas al empezar; se gana al terminar la última), `LEVELS` (nodos del mapa).
 
 ## 6. Pruebas
 **Servidor local sin caché** (requerido: los ES modules no funcionan con `file://`):
@@ -128,7 +128,7 @@ Para usar un backend: crear `js/storage/ApiRepo.js` (o Supabase/Firebase) con es
 - [ ] Fecha y hora exacta de nacimiento + zona horaria (`BONUS_LEVEL.unlockAt`).
 - [ ] Mensaje final: revisar/cambiar el texto cifrado con `tools/vigenere.html` (foto opcional en `BONUS_LEVEL.image`).
 - [ ] Entregar a Ana por otro medio los 2 primeros caracteres de la llave.
-- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada) y `img` en `MEMORY_CARDS`.
+- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada) y los textos del pastel en `CAKE`.
 - [ ] Cambiar contraseñas de `ana` y `admin`.
 - [ ] Revisar/ajustar preguntas de trivia y mensaje del nivel 1.
 - [ ] Poner `FORCE_RESET = false` y subir `version.json`.

@@ -26,7 +26,7 @@ Usuarios de prueba: `ana` / `punkiyloki` · `admin` / `admin123` (cámbialos en 
 - Lógica en `js/cipher.js`. No escribas la llave completa en el repo (el sitio es público).
 
 ## Contenido
-Todo en `js/config.js`: cartas de memoria, puzzle 5x5 (`PUZZLE.image` / `size`; hoy `assets/img/puzzle2.jpeg`), trivia, dificultades de tetris.
+Todo en `js/config.js`: pastel con los perritos (`CAKE`), puzzle 5x5 (`PUZZLE.image` / `size`; hoy `assets/img/puzzle2.jpeg`), trivia, dificultades de tetris.
 
 ## Base de datos futura
 Todo el progreso pasa por `js/storage/ProgressRepository.js` (métodos async). Crea `ApiRepo.js` con `load/save/reset/resetAll` y actívalo con `STORAGE.driver`.

@@ -33,17 +33,34 @@ export const LEVEL_1 = {
   message: 'Ana, este es el comienzo de tu camino al tesoro. Cada nivel esconde un pedacito de cariño. ¿Lista para jugar? 💖',
 };
 
-// Nivel 2: cartas de memoria (img opcional: ruta a foto de Punki/Loki)
-export const MEMORY_CARDS = [
-  { id: 'punki',   emoji: '🐶', label: 'Punki' },
-  { id: 'loki',    emoji: '🐕', label: 'Loki' },
-  { id: 'strokes', emoji: '🎸', label: 'The Strokes' },
-  { id: 'coldplay',emoji: '🪩', label: 'Coldplay' },
-  { id: 'zoe',     emoji: '🎤', label: 'Zoé' },
-  { id: 'skincare',emoji: '🧴', label: 'Skincare' },
-  { id: 'friends', emoji: '☕', label: 'Friends' },
-  { id: 'b99',     emoji: '🚔', label: 'Brooklyn 99' },
-];
+// Nivel 2: pastel de cumpleaños con Punki y Loki. Arrastra (o toca) el ingrediente correcto de cada paso.
+// ok:true = el bueno; reply = lo que dicen los perritos. color = color de la capa; topper:true = va encima.
+export const CAKE = {
+  intro: '¡Guau! Ayúdanos a hornear el pastel de Ana 🎂',
+  finale: '¡Feliz cumpleaños, Ana! 🎶 ¡Sopla la vela!',
+  steps: [
+    { prompt: '1. Elige la base', options: [
+      { emoji: '🍰', label: 'Bizcocho', ok: true, color: '#f6d9a8', reply: '¡Guau! Esa es una buena base 😍' },
+      { emoji: '🧅', label: 'Cebolla', reply: '¡Puaj! Eso no es pastel 🤢' },
+      { emoji: '🥔', label: 'Papa', reply: 'Mmm… Ana quiere algo más dulce 🤨' } ] },
+    { prompt: '2. Ponle relleno', options: [
+      { emoji: '🍓', label: 'Fresas', ok: true, color: '#ffb3c6', reply: '¡Fresas! Loki ya babea 🤤' },
+      { emoji: '🌶️', label: 'Chile', reply: '¡Pica, pica! 🥵' },
+      { emoji: '🧂', label: 'Sal', reply: 'Eso saldría feo… 😖' } ] },
+    { prompt: '3. Cúbrelo con betún', options: [
+      { emoji: '🍦', label: 'Betún rosa', ok: true, color: '#ff9ec7', reply: '¡Rosita, como a Ana le gusta! 💗' },
+      { emoji: '🥫', label: 'Atún', reply: 'Olor sospechoso… 🙀' },
+      { emoji: '🧴', label: 'Crema facial', reply: 'Es skincare, no se come 😅' } ] },
+    { prompt: '4. Decóralo', options: [
+      { emoji: '🍒', label: 'Cerezas', ok: true, topper: true, reply: '¡Qué bonito se ve! ✨' },
+      { emoji: '🧦', label: 'Calcetín', reply: '¡Ese calcetín es mío! 🧦' },
+      { emoji: '🪥', label: 'Cepillo', reply: 'Eso va en el baño 🛁' } ] },
+    { prompt: '5. ¡Falta la vela!', options: [
+      { emoji: '🕯️', label: 'Vela', ok: true, topper: true, reply: '¡Perfecto! Ya casi 🥳' },
+      { emoji: '🧨', label: 'Petardo', reply: '¡Ay no, que nos asustamos! 🙈' },
+      { emoji: '🔦', label: 'Linterna', reply: 'No es lo mismo… 🤔' } ] },
+  ],
+};
 
 // Nivel 3: puzzle
 export const PUZZLE = { image: 'assets/img/puzzle2.jpeg', size: 5, shuffleMoves: 250 };
@@ -76,7 +93,7 @@ export const LEVELS = [
 // keyPart = fragmento de la llave del bonus que se muestra al completar el nivel
 // (los dos primeros caracteres, "AN", se entregan por otro medio).
   { id: 1, title: 'Tu primer regalo',  icon: '🎁', keyPart: 'A' },
-  { id: 2, title: 'Memoria',           icon: '🧠', keyPart: '2' },
+  { id: 2, title: 'Pastel de Ana',       icon: '🎂', keyPart: '2' },
   { id: 3, title: 'Puzzle',            icon: '🧩', keyPart: '9' },
   { id: 4, title: 'Trivia Friends',    icon: '☕', keyPart: '1' },
   { id: 5, title: 'Tetris',            icon: '🎮', keyPart: '2' },

@@ -22,7 +22,7 @@ if (FORCE_RESET || params.get('reset') === '1') {
 // ---------- niveles (carga perezosa) ----------
 const LOADERS = {
   1: () => import('./levels/level1-gift.js'),
-  2: () => import('./levels/level2-memory.js'),
+  2: () => import('./levels/level2-cake.js'),
   3: () => import('./levels/level3-puzzle.js'),
   4: () => import('./levels/level4-trivia.js'),
   5: () => import('./levels/level5-tetris.js'),
