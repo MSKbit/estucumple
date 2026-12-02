@@ -1,4 +1,5 @@
 import { PUZZLE } from '../config.js';
+import { nextHint } from '../puzzle-guide.js';
 
 let keyHandler;
 
@@ -31,8 +32,10 @@ export default {
         <div class="puzzle" id="board" style="--n:${N}"></div>
         <div class="puzzle-tools">
           <label class="check-label"><input type="checkbox" id="nums"> Números</label>
+          <label class="check-label"><input type="checkbox" id="guide"> Guía</label>
           <button class="btn btn-small btn-secondary" id="peek">👀 Ver imagen</button>
         </div>
+        <p class="hint guide-msg" id="guidemsg" hidden></p>
         <img class="peek-img" id="peekimg" src="${PUZZLE.image}" alt="Imagen guía" hidden>
       </div>`;
     const board = el.querySelector('#board');
@@ -55,6 +58,34 @@ export default {
         tiles[v].style.top = ((pos / N) | 0) * (100 / N) + '%';
       });
     }
+    // guía: recalcula según el tablero actual (grupo en curso, destino y ficha a tocar)
+    const guideBox = el.querySelector('#guide'), guideMsg = el.querySelector('#guidemsg');
+    function clearGuide() {
+      board.querySelectorAll('.guide-target').forEach(d => d.remove());
+      tiles.forEach(t => t.classList.remove('guide-piece', 'guide-tap'));
+      guideMsg.hidden = true;
+    }
+    function updateGuide() {
+      clearGuide();
+      if (!guideBox.checked || solved) return;
+      const h = nextHint(arr, N);
+      if (!h) return;
+      h.group.forEach(v => {
+        tiles[v].classList.add('guide-piece');
+        if (arr[v] === v) return;
+        const d = document.createElement('div');
+        d.className = 'guide-target';
+        d.textContent = v + 1;
+        d.style.left = (v % N) * (100 / N) + '%';
+        d.style.top = ((v / N) | 0) * (100 / N) + '%';
+        board.appendChild(d);
+      });
+      tiles[arr[h.tapCell]].classList.add('guide-tap');
+      const nums = h.group.map(v => '#' + (v + 1)).join(' y ');
+      guideMsg.textContent = `Acomoda ${h.group.length > 1 ? 'las piezas' : 'la pieza'} ${nums} · toca la ficha que brilla ✨`;
+      guideMsg.hidden = false;
+    }
+    guideBox.onchange = updateGuide;
     function tap(v) {
       if (solved) return;
       const p = arr.indexOf(v), bp = arr.indexOf(BLANK);
@@ -70,7 +101,7 @@ export default {
       while (cur !== p) { const nxt = cur - step; [arr[cur], arr[nxt]] = [arr[nxt], arr[cur]]; cur = nxt; }
       moves++; el.querySelector('#mv').textContent = moves;
       place();
-      if (isSolved()) finish();
+      if (isSolved()) finish(); else updateGuide();
     }
     function arrow(dx, dy) { // mueve una ficha vecina hacia el hueco
       const bp = arr.indexOf(BLANK), r = (bp / N) | 0, c = bp % N;
@@ -79,7 +110,7 @@ export default {
       shift(rr * N + cc, bp);
     }
     function finish() {
-      solved = true;
+      solved = true; clearGuide();
       tiles[BLANK].classList.remove('blank');
       board.classList.add('solved');
       setTimeout(() => onComplete({ moves }), 900);
@@ -94,7 +125,7 @@ export default {
     el.querySelector('#nums').onchange = (e) => board.classList.toggle('show-nums', e.target.checked);
     const peek = el.querySelector('#peek'), img = el.querySelector('#peekimg');
     peek.onclick = () => (img.hidden = !img.hidden);
-    place();
+    place(); updateGuide();
   },
   unmount() { document.removeEventListener('keydown', keyHandler); },
 };
