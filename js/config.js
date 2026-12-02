@@ -21,7 +21,7 @@ export const BONUS_LEVEL = {
   title: '¡Feliz cumpleaños, Ana! 🎉',
   // Mensaje cifrado con Vigenère (alfabeto A-Z + 0-9). Llave: ANA2912 (no está en el código, solo su hash).
   // Para cambiar texto/llave usa tools/vigenere.html y pega aquí cipherText y keyHash.
-  cipherText: 'FRLAY 3MM2L69ẼGS, NN2. FI2CVAK OFJ LYEF9I EI 8I59 46 RVS2R, 32NPIGM5K Y PAJHẼG. H1Y Q R96M2R6, S5 IUVEJN DMCUÍKHDG. 💖',
+  cipherText: 'TRXLN GJURB2',
   keyHash: 'd0a124b2792af5e5e424aad5136232916758dd0520603f48faa6551de68f75fe',
   image: null, // ej. 'assets/img/sorpresa.jpg'
 };
