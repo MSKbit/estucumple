@@ -15,7 +15,7 @@ Regalo de cumpleaños web para Ana. Mapa del tesoro con niveles que se desbloque
 | # | Nivel | Descripción |
 |---|-------|-------------|
 | 1 | Regalo | "Gratis": un clic abre el regalo y completa el nivel. |
-| 2 | Pastel de Ana | Pastel de helado Cookies & Cream con Punki y Loki: 6 pasos (base de Oreo, helado, capa crujiente, crema batida, decoración, vela). En cada uno se arrastra (o toca) el ingrediente correcto al plato; los incorrectos son opciones realistas y los perritos reaccionan. Al final se sopla la vela. Fotos de los perritos en `assets/img/perritos/` (`CAKE.dogs`; si falta una, se muestra el emoji). Todo en `CAKE` de `config.js`. |
+| 2 | Buscaminas | 10x10 con 16 minas (dificultad media, `MINESWEEPER` en `config.js`). La primera casilla siempre es segura. Toque = abrir; bandera con «Modo bandera», clic derecho o pulsación larga; tocar un número con sus banderas completas abre las vecinas. Perder → «Reintentar» (tablero nuevo). Checkbox «💡 Pista» (activable/desactivable): deduce con lógica (`js/minesweeper-guide.js`) una casilla segura que brilla y marca en rojo punteado las minas deducidas; si no hay jugada lógica, señala una casilla libre de mina. |
 | 3 | Puzzle deslizante 5x5 | 24 fichas + hueco, con imagen (`assets/img/puzzle2.jpeg`). Tamaño en `PUZZLE.size`. Tap o flechas. Siempre resoluble. Opciones: ver números, ver imagen y checkbox «Guía» (resalta la pieza a acomodar, su destino y la ficha a tocar; se recalcula tras cada movimiento con `js/puzzle-guide.js`). |
 | 4 | Trivia Friends | 5 preguntas de dificultad creciente. Si fallas, reintentas la pregunta. |
 | 5 | Tetris progresivo | Sin selector de dificultad. Pantalla de explicación sencilla (objetivo y controles) → 3 niveles seguidos: Fácil (5 líneas) → Medio (8, 4 filas ya insertadas) → Difícil (10, 7 filas ya insertadas). Cada nivel es un juego NUEVO (tablero limpio + filas insertadas, más velocidad). Game over → "Reintentar" repite el mismo nivel. Botón ⏸ de pausa (o tecla P/Esc; se pausa solo al salir de la pestaña) con "Continuar" y "Reiniciar nivel". Teclado + botones táctiles. |
@@ -73,7 +73,7 @@ js/
     ProgressRepository.js  Contrato + createRepo() (selector de driver)
     LocalStorageRepo.js    Implementación actual (localStorage)
   ui/ map.js, modal.js, confetti.js
-  levels/ level1-gift … level6-surprise.js   Contrato: { id, mount(el,{onComplete,isAdmin}), unmount() }
+  levels/ level1-gift, level2-minesweeper … level6-surprise.js   Contrato: { id, mount(el,{onComplete,isAdmin}), unmount() }
 assets/img/puzzle.svg    Imagen de relleno del puzzle
 tools/serve.py           Servidor local sin caché
 tools/hash.html          Generador de hashes de contraseñas
@@ -87,7 +87,7 @@ README.md                Resumen rápido
 - `BONUS_LEVEL`: `enabled` (activar nivel extra), `unlockAt` (ISO 8601 con zona, ej. `2026-12-31T08:30:00-06:00`), `title`, `image`, `cipherText` (mensaje cifrado) y `keyHash` (SHA-256 de la llave). Ya no existe `message`.
 - `LEVELS[i].keyPart`: fragmento de la llave que muestra cada nivel 1–5 al completarse.
 - `STORAGE`: `driver` (`'local'` hoy; `'api'` en el futuro) y `apiUrl`.
-- `LEVEL_1.message`, `CAKE` (pasos, ingredientes y respuestas de los perritos), `PUZZLE` (`image`, `size`, `shuffleMoves`), `TRIVIA` (preguntas/opciones/`correct`), `TETRIS.stages` (etapas `{label, lines, speed, garbage}`: líneas a limpiar, ms por caída y filas ya insertadas al empezar; se gana al terminar la última), `LEVELS` (nodos del mapa).
+- `LEVEL_1.message`, `MINESWEEPER` (`rows`, `cols`, `mines`), `PUZZLE` (`image`, `size`, `shuffleMoves`), `TRIVIA` (preguntas/opciones/`correct`), `TETRIS.stages` (etapas `{label, lines, speed, garbage}`: líneas a limpiar, ms por caída y filas ya insertadas al empezar; se gana al terminar la última), `LEVELS` (nodos del mapa).
 
 ## 6. Pruebas
 **Servidor local sin caché** (requerido: los ES modules no funcionan con `file://`):
@@ -128,7 +128,7 @@ Para usar un backend: crear `js/storage/ApiRepo.js` (o Supabase/Firebase) con es
 - [ ] Fecha y hora exacta de nacimiento + zona horaria (`BONUS_LEVEL.unlockAt`).
 - [ ] Mensaje final: revisar/cambiar el texto cifrado con `tools/vigenere.html` (foto opcional en `BONUS_LEVEL.image`).
 - [ ] Entregar a Ana por otro medio los 2 primeros caracteres de la llave.
-- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada) y los textos del pastel en `CAKE`.
+- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada) .
 - [ ] Cambiar contraseñas de `ana` y `admin`.
 - [ ] Revisar/ajustar preguntas de trivia y mensaje del nivel 1.
 - [ ] Poner `FORCE_RESET = false` y subir `version.json`.
