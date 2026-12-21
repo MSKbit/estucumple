@@ -128,7 +128,7 @@ Para usar un backend: crear `js/storage/ApiRepo.js` (o Supabase/Firebase) con es
 - [ ] Fecha y hora exacta de nacimiento + zona horaria (`BONUS_LEVEL.unlockAt`).
 - [ ] Mensaje final: revisar/cambiar el texto cifrado con `tools/vigenere.html` (foto opcional en `BONUS_LEVEL.image`).
 - [ ] Entregar a Ana por otro medio los 2 primeros caracteres de la llave.
-- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada) .
+- [ ] Fotos de Punki y Loki; confirmar la foto del puzzle (`assets/img/puzzle2.jpeg`, ya configurada).
 - [ ] Cambiar contraseñas de `ana` y `admin`.
 - [ ] Revisar/ajustar preguntas de trivia y mensaje del nivel 1.
 - [ ] Poner `FORCE_RESET = false` y subir `version.json`.
