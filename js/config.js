@@ -33,8 +33,8 @@ export const LEVEL_1 = {
   message: 'Ana, este es el comienzo de tu camino al tesoro. Cada nivel esconde un pedacito de cariño. ¿Lista para jugar? 💖',
 };
 
-// Nivel 2: buscaminas de dificultad media (10x10 con 16 minas). La primera casilla que se toca siempre es segura.
-export const MINESWEEPER = { rows: 10, cols: 10, mines: 16 };
+// Nivel 2: buscaminas de dificultad media-alta (10x10 con 19 minas). La primera casilla que se toca siempre es segura.
+export const MINESWEEPER = { rows: 10, cols: 10, mines: 19 };
 
 // Nivel 3: puzzle
 export const PUZZLE = { image: 'assets/img/puzzle2.jpeg', size: 5, shuffleMoves: 250 };
