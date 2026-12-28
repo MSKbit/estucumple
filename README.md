@@ -14,7 +14,7 @@ Usuarios de prueba: `ana` / `punkiyloki` · `admin` / `admin123` (cámbialos en 
 - Admin: panel "🛠" en el mapa → Reset Ana / admin / todo.
 
 ## Versiones / caché
-- Cambia `version.json` al publicar. El navegador lo lee sin caché; si cambia, recarga solo (o avisa si está jugando).
+- Cambia `version.json` al publicar (y su lista `modules` si agregas o quitas un `.js`). El navegador lo lee sin caché; si cambia, recarga solo (o avisa si está jugando).
 - `_headers` (Netlify/Cloudflare Pages) y `vercel.json` fuerzan no-cache en todo.
 
 ## Nivel sorpresa (cifrado Vigenère)

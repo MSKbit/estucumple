@@ -112,7 +112,9 @@ Abrir `http://localhost:8080`. Desde el celular (misma wifi): `http://<IP-de-tu-
 
 ## 7. Versiones y caché
 - Al publicar, **cambiar `version.json`**.
-- El bootstrap lee `version.json` con `no-store` y carga CSS/JS con `?v=<versión>`.
+- El bootstrap lee `version.json` con `no-store` y carga CSS/JS con `?v=<versión>`; un import map aplica `?v=` también a los `import` internos.
+- **Al agregar, renombrar o borrar un `.js`, actualizar `modules` en `version.json`.**
+- GitHub Pages ignora `_headers` y `vercel.json` (cachea 10 min); por eso todo depende de `?v=`.
 - Cada 60 s y al volver a la pestaña se revisa la versión: si cambió, recarga sola; si Ana está en un nivel, muestra un aviso "Hay una versión nueva" para no perder la partida.
 - `_headers`, `vercel.json` y `serve.py` envían `Cache-Control: no-cache, no-store, must-revalidate`. No se usa service worker (evita caché pegada).
 

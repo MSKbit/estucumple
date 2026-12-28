@@ -1,1 +1,24 @@
-{ "version": "1.0.6" }
+{
+  "version": "1.0.7",
+  "modules": [
+    "js/auth.js",
+    "js/cipher.js",
+    "js/config.js",
+    "js/levels/level1-gift.js",
+    "js/levels/level2-minesweeper.js",
+    "js/levels/level3-puzzle.js",
+    "js/levels/level4-trivia.js",
+    "js/levels/level5-tetris.js",
+    "js/levels/level6-surprise.js",
+    "js/main.js",
+    "js/minesweeper-guide.js",
+    "js/progress.js",
+    "js/puzzle-guide.js",
+    "js/storage/LocalStorageRepo.js",
+    "js/storage/ProgressRepository.js",
+    "js/ui/confetti.js",
+    "js/ui/map.js",
+    "js/ui/modal.js",
+    "js/version.js"
+  ]
+}

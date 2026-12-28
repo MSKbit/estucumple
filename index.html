@@ -18,13 +18,15 @@
   <div id="app"><div class="boot">💖</div></div>
   <div id="fx"></div>
 
-  <script type="module">
+  <script>
     // Bootstrap: lee version.json SIN caché y carga css/js con ?v=<version>.
     // Para publicar una versión nueva solo hay que cambiar version.json.
-    let version = 'dev';
+    // Script clásico: el import map debe insertarse antes de cargar cualquier módulo.
+    (async () => {
+    let version = 'dev', modules = [];
     try {
       const r = await fetch('version.json?_=' + Date.now(), { cache: 'no-store' });
-      version = (await r.json()).version;
+      ({ version, modules = [] } = await r.json());
     } catch (e) { version = 'dev-' + Date.now(); }
     window.__APP_VERSION__ = version;
     const v = encodeURIComponent(version);
@@ -34,7 +36,13 @@
       l.onload = l.onerror = res;
       document.head.appendChild(l);
     })));
-    await import(`./js/main.js?v=${v}`);
+    // Import map: también los import internos (config.js, niveles...) llevan ?v=, así no se mezclan versiones en caché.
+    const map = document.createElement('script');
+    map.type = 'importmap';
+    map.textContent = JSON.stringify({ imports: Object.fromEntries(modules.map(m => [`./${m}`, `./${m}?v=${v}`])) });
+    document.head.appendChild(map);
+    await import('./js/main.js');
+    })();
   </script>
   <noscript>Necesitas JavaScript para jugar 💖</noscript>
 </body>
