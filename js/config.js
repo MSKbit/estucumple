@@ -17,7 +17,7 @@ export const USERS = [
 // unlockAt: hora EXACTA de nacimiento (ISO 8601 con zona horaria).
 export const BONUS_LEVEL = {
   enabled: true,
-  unlockAt: '2026-12-31T08:30:00-06:00', // TODO: poner fecha/hora real de nacimiento
+  unlockAt: '2026-12-31T17:19:00-06:00', // TODO: poner fecha/hora real de nacimiento
   title: '¡Feliz cumpleaños, Ana! 🎉',
   // Mensaje cifrado con Vigenère (alfabeto A-Z + 0-9). Llave: ANA2912 (no está en el código, solo su hash).
   // Para cambiar texto/llave usa tools/vigenere.html y pega aquí cipherText y keyHash.
