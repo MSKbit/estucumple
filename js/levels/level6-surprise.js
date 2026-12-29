@@ -44,13 +44,19 @@ export default {
           <h2 class="title">${BONUS_LEVEL.title}</h2>
           ${BONUS_LEVEL.image ? `<img class="surprise-img" src="${BONUS_LEVEL.image}" alt="Sorpresa">` : ''}
           <p class="surprise-msg plain-msg"></p>
+          <button class="coupon" type="button" hidden>
+            <span class="coupon-stub">CUPÓN</span>
+            <span class="coupon-body"><span class="coupon-text">🎁 Un regalo para ti</span><span class="coupon-tip">Tócame 👆</span></span>
+          </button>
         </div>`;
       const out = el.querySelector('.plain-msg');
+      const coupon = el.querySelector('.coupon');
+      coupon.onclick = () => { coupon.classList.add('used'); coupon.querySelector('.coupon-text').textContent = 'Válido por una cena romántica 🍽️💖'; confetti(2000); };
       const chars = [...plain];
       let i = 0;
       typer = setInterval(() => {
         out.textContent += chars[i++];
-        if (i >= chars.length) clearInterval(typer);
+        if (i >= chars.length) { clearInterval(typer); coupon.hidden = false; }
       }, 35);
       confetti(5000);
     }
